@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E54D2A">
 <title>Pernilla Orö – Service design portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +39,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset
 .hero .wrap{animation-fill-mode:backwards}
 @supports (width:1svmax){.blob{width:280svmax;height:280svmax;margin-left:-140svmax;margin-bottom:-140svmax}}
 .hero{contain:paint}
-.hero.fit{min-height:calc(var(--hero-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.hero.fit{min-height:calc(var(--hero-h) - env(safe-area-inset-top,0px))}
+html{background:#E54D2A}
 @media (prefers-reduced-motion:reduce){.blob,.hero .wrap{animation:none}}
 .hero h1{font-size:clamp(2.2rem,8.5vw,7rem);line-height:.95;font-weight:500;letter-spacing:-.02em;margin:0 0 1.75rem}
 .hero p{max-width:36rem;font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.25;letter-spacing:-.025em;margin:0}
