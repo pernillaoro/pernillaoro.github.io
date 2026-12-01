@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E54D2A">
+<meta name="theme-color" content="#204C65">
 <title>Pernilla Orö – Service design portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.5;letter-spacing:-.01em}
+body{margin:0;background:#F4F1ED;color:#1D2A33;font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.5;letter-spacing:-.01em}
 img{max-width:100%}
 [hidden]{display:none!important}
 .wrap{width:100%;max-width:72rem;margin:0 auto;padding:0 1.25rem}
@@ -23,16 +23,16 @@ img{max-width:100%}
 /* full-screen colour blocks */
 .blk{background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
 @supports (height:100svh){.blk{min-height:100svh}}
-.orange{--bg:#E54D2A;--fg:#fff;--pop:#fff;--mut:#FFE3DA}
-.white{--bg:#fff;--fg:#000;--pop:#E54D2A;--mut:#555}
-.black{--bg:#000;--fg:#fff;--pop:#E54D2A;--mut:#AAA}
+.orange{--bg:#204C65;--fg:#F4F1ED;--pop:#B5412F;--mut:#C9D7E0}
+.white{--bg:#F4F1ED;--fg:#1D2A33;--pop:#B5412F;--mut:#5D6770}
+.black{--bg:#F4F1ED;--fg:#1D2A33;--pop:#B5412F;--mut:#5D6770}
 .blk ::selection{background:var(--pop);color:var(--bg)}
 a{color:inherit;text-decoration-color:var(--pop);text-decoration-thickness:.12em;text-underline-offset:.15em}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .dot{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--pop);margin:0 0 2rem}
 
 .hero{justify-content:flex-end;padding:3rem 0 3.5rem;background:transparent;position:relative;overflow:hidden}
-.blob{position:absolute;left:50%;bottom:0;width:280vmax;height:280vmax;margin-left:-140vmax;margin-bottom:-140vmax;background:#E54D2A;border-radius:46% 54% 52% 48% / 58% 44% 56% 42%;z-index:0;will-change:transform;animation:bloom 2.8s cubic-bezier(.45,0,.2,1) both}
+.blob{position:absolute;left:50%;bottom:0;width:280vmax;height:280vmax;margin-left:-140vmax;margin-bottom:-140vmax;background:#204C65;border-radius:46% 54% 52% 48% / 58% 44% 56% 42%;z-index:0;will-change:transform;animation:bloom 2.8s cubic-bezier(.45,0,.2,1) both}
 .hero .wrap{position:relative;z-index:1;animation:reveal 2.8s cubic-bezier(.45,0,.2,1) both}
 @keyframes bloom{0%{transform:scale(0) rotate(-14deg)}35%{transform:scale(.22,.16) rotate(6deg)}70%{transform:scale(.62,.7) rotate(-4deg)}100%{transform:scale(1) rotate(0deg)}}
 @keyframes reveal{0%{clip-path:circle(0% at 50% calc(100% + 3.5rem))}35%{clip-path:circle(25% at 50% calc(100% + 3.5rem))}70%{clip-path:circle(85% at 50% calc(100% + 3.5rem))}100%{clip-path:circle(150% at 50% calc(100% + 3.5rem))}}
@@ -40,7 +40,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset
 @supports (width:1svmax){.blob{width:280svmax;height:280svmax;margin-left:-140svmax;margin-bottom:-140svmax}}
 .hero{contain:paint}
 .hero.fit{min-height:calc(var(--hero-h) - env(safe-area-inset-top,0px))}
-html{background:#E54D2A}
+html{background:#204C65}
 @media (prefers-reduced-motion:reduce){.blob,.hero .wrap{animation:none}}
 .hero h1{font-size:clamp(2.2rem,8.5vw,7rem);line-height:.95;font-weight:500;letter-spacing:-.02em;margin:0 0 1.75rem}
 .hero p{max-width:36rem;font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.25;letter-spacing:-.025em;margin:0}
@@ -57,7 +57,7 @@ html{background:#E54D2A}
 @media (min-width:56rem){.grid{grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:start}}
 .head{grid-column:1/-1}
 .client{margin:0 0 .9rem;display:flex;align-items:center;gap:.6rem;font-weight:500}
-.client::before{content:"";width:.9rem;height:.9rem;border-radius:50%;background:var(--pop);flex:none}
+
 .case h2{font-size:clamp(2.3rem,6.4vw,5rem);line-height:.98;margin:0 0 1.25rem;font-weight:500;letter-spacing:-.05em;max-width:56rem}
 .xyz{font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.3;letter-spacing:-.02em;margin:0;max-width:46rem}
 .visual{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border:1px dashed var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent)}
@@ -108,7 +108,7 @@ details li{margin-bottom:.4rem}
 .more{font:inherit;font-weight:600;font-size:1.1rem;color:var(--fg);background:none;border:1px solid var(--fg);border-radius:999px;padding:.7rem 1.4rem;cursor:pointer;display:inline-flex;gap:.7rem;align-items:center}
 .more:hover{background:var(--fg);color:var(--bg)}
 .scrim{position:fixed;inset:0;background:transparent;pointer-events:none;z-index:20}
-.panel{--fg:#fff;--bg:#000;--pop:#E54D2A;position:fixed;inset:0;background:#000;color:#fff;z-index:30;overflow-y:auto;display:flex;padding:calc(5rem + env(safe-area-inset-top,0px)) 1.25rem calc(2.5rem + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .45s ease,visibility 0s .45s}
+.panel{--fg:#1D2A33;--bg:#F4F1ED;--pop:#B5412F;position:fixed;inset:0;background:#F4F1ED;color:#1D2A33;z-index:30;overflow-y:auto;display:flex;padding:calc(5rem + env(safe-area-inset-top,0px)) 1.25rem calc(2.5rem + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .45s ease,visibility 0s .45s}
 .panel.open{transform:none;visibility:visible;transition:transform .45s ease,visibility 0s}
 .pin{width:100%;max-width:72rem;margin:auto}
 .panel h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1;font-weight:500;letter-spacing:-.05em;margin:0 0 2rem;max-width:52rem}
@@ -119,12 +119,12 @@ details li{margin-bottom:.4rem}
 .panel p,.panel ul{margin:0;font-size:1.05rem;line-height:1.45}
 .panel ul{padding-left:1.15rem}
 .panel li{margin-bottom:.5rem}
-.close{position:fixed;top:calc(1.5rem + env(safe-area-inset-top,0px));right:1.5rem;z-index:2;font:inherit;font-weight:600;background:none;border:0;color:#fff;cursor:pointer;padding:.3rem 0;text-decoration:underline;text-decoration-color:#E54D2A;text-decoration-thickness:.12em;text-underline-offset:.15em}
-.close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.close{position:fixed;top:calc(1.5rem + env(safe-area-inset-top,0px));right:1.5rem;z-index:2;font:inherit;font-weight:600;background:none;border:0;color:#1D2A33;cursor:pointer;padding:.3rem 0;text-decoration:underline;text-decoration-color:#B5412F;text-decoration-thickness:.12em;text-underline-offset:.15em}
+.close:focus-visible{outline:3px solid #1D2A33;outline-offset:3px}
 body.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.panel,.scrim{transition:none}}
 .visual.show{border:0;background:none;padding:0 0 2.4rem;aspect-ratio:auto;display:block;position:relative;text-align:left}
-.slides{position:relative;width:100%;aspect-ratio:16/9;background:#fff}
+.slides{position:relative;width:100%;aspect-ratio:16/9;background:#fff;box-shadow:0 0 0 1px rgba(29,42,51,.1)}
 .slide{position:absolute;inset:0;width:100%;height:100%;padding:2%;opacity:0;transition:opacity 1s ease}
 .slide.on{opacity:1}
 .sbar{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--mut)}
@@ -133,6 +133,7 @@ body.lock{overflow:hidden}
 .spause{font:inherit;color:var(--mut);background:none;border:0;padding:.3rem .2rem;margin-left:.5rem;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:.1em;text-underline-offset:.2em}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
 @media (min-width:56rem){.visual.show{height:auto;align-self:end;padding-bottom:0}.sbar{bottom:auto;top:calc(100% + .6rem)}.case:has(.visual.show){height:auto;min-height:100vh;min-height:100svh}.case:has(.visual.show) .grid{grid-template-rows:auto auto;align-content:center}.case:has(.visual.show) .grid>div:last-child{align-self:end}}
+.case h2,.about h2,.panel h2{color:#204C65}
 </style>
 </head>
 <body>
