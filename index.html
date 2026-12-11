@@ -136,9 +136,17 @@ body.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
 @media (min-width:56rem){.visual.show{height:auto;align-self:end;padding-bottom:0}.sbar{bottom:auto;top:calc(100% + .6rem)}.case:has(.visual.show){height:auto;min-height:100vh;min-height:100svh}.case:has(.visual.show) .grid{grid-template-rows:auto auto;align-content:center}.case:has(.visual.show) .grid>div:last-child{align-self:end}}
 .case h2,.about h2,.panel h2{color:#204C65}
+.topnav{position:fixed;top:calc(1rem + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:.2rem;padding:.35rem;border-radius:999px;background:rgba(32,40,46,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 6px 24px rgba(16,24,30,.18);white-space:nowrap}
+.topnav a{color:#fff;text-decoration:none;text-transform:uppercase;font-weight:600;font-size:clamp(.8rem,1.2vw,.95rem);letter-spacing:.04em;padding:.65rem clamp(.9rem,1.8vw,1.35rem);border-radius:999px;transition:background .25s}
+.topnav a:hover{background:rgba(255,255,255,.08)}
+.topnav a.on{background:rgba(255,255,255,.16)}
+.topnav{animation:navin .7s ease 2.4s both}
+@keyframes navin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.topnav{animation:none}}
 </style>
 </head>
 <body>
+<nav class="topnav" aria-label="Main"><a href="#work">Work</a><a href="#builds">Builds</a><a href="#about">About me</a></nav>
 <header class="blk orange hero">
   <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
@@ -153,13 +161,14 @@ body.lock{overflow:hidden}
       <li><a href="#business-owners">Customer centric offer development</a></li>
       <li><a href="#home-buying">Cross-sell opportunities for home buyers</a></li>
       <li><a href="#membership">Value-creating moments for members</a></li>
+      <li><a href="#builds">Hackathon: energy challenge</a></li>
       <li><a href="#about">About me</a></li>
     </ul>
   </div>
 </nav>
 
 <main>
-<section class="blk black case" id="business-owners">
+<section class="blk black case" id="business-owners"><span id="work"></span>
   <div class="wrap grid">
     <div class="head">
       <p class="client">Banking &amp; insurance</p>
@@ -226,6 +235,24 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
+<section class="blk black case" id="builds">
+  <div class="wrap grid">
+    <div class="head">
+      <p class="client">Energy hackathon, December 2026</p>
+      <h2>Power Access Now</h2>
+      <p class="xyz">A hackathon project for finding potential places for new electricity substations. Our team gathered candidate sites from property listings and news sources, and filtered out places where data centres are already planned. I joined as the team’s service designer, designed the logo and wrote the code that collects the news sources.</p>
+    </div>
+    <div class="visual show" role="region" aria-roledescription="slideshow" aria-label="Project visuals">
+      <div class="slides">
+        <img class="slide on" src="slides/pan-concept.svg" alt="Concept sketch: property listings and news sources go through a filter that removes places with planned data centres, leaving candidate sites for a new substation on a map.">
+      </div>
+      <div class="sbar"><i class="on"></i><button class="spause" type="button">Pause</button></div>
+    </div>
+    <div>
+      <p class="meta">Team project, service design and code</p>
+    </div>
+  </div>
+</section>
 <section class="blk white about" id="about">
   <div class="wrap">
     <h2>About me</h2>
@@ -348,6 +375,16 @@ body.lock{overflow:hidden}
     b.addEventListener('click',function(){paused=!paused;label();run();});
     label();run();
   });
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.topnav a')),map={work:'business-owners',builds:'builds',about:'about'};
+  function sec(a){return document.getElementById(map[a.getAttribute('href').slice(1)]||a.getAttribute('href').slice(1));}
+  function upd(){var y=innerHeight*.35,cur=null;links.forEach(function(a){var s=sec(a);if(s&&s.getBoundingClientRect().top<=y)cur=a;});
+    var m=document.getElementById('membership');if(cur&&cur.getAttribute('href')==='#work'){}
+    links.forEach(function(a){a.classList.toggle('on',a===cur);});}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 </body>
