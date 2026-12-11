@@ -145,6 +145,7 @@ body.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.topnav{animation:none}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,20,24,.55),rgba(14,20,24,0) 55%);pointer-events:none;z-index:0}
 @media (max-width:40rem){.hero{background-position:97% 50%;justify-content:center;padding-top:6rem}}
+.slides video.slide{padding:0;object-fit:cover;background:#F4F1ED}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ body.lock{overflow:hidden}
       <li><a href="#business-owners">Customer centric offer development</a></li>
       <li><a href="#home-buying">Cross-sell opportunities for home buyers</a></li>
       <li><a href="#membership">Value-creating moments for members</a></li>
-      <li><a href="#builds">Hackathon: energy challenge</a></li>
+      <li><a href="#builds">Hackathon: Energy challenge</a></li>
       <li><a href="#about">About me</a></li>
     </ul>
   </div>
@@ -241,12 +242,12 @@ body.lock{overflow:hidden}
   <div class="wrap grid">
     <div class="head">
       <p class="client">Energy hackathon, December 2026</p>
-      <h2>Power Access Now</h2>
-      <p class="xyz">A hackathon project for finding potential places for new electricity substations. Our team gathered candidate sites from property listings and news sources, and filtered out places where data centres are already planned. I joined as the team’s service designer, designed the logo and wrote the code that collects the news sources.</p>
+      <h2>Hackathon: Energy challenge</h2>
+      <p class="xyz">A hackathon project for finding potential places for new electricity substations. Our team gathered candidate sites from property listings and news sources, and filtered out places where data centres are already planned. I joined as the team’s service designer, defined the MVP, prioritised which features to code next, contributed to the pitch deck and wrote some code with Claude.</p>
     </div>
     <div class="visual show" role="region" aria-roledescription="slideshow" aria-label="Project visuals">
       <div class="slides">
-        <img class="slide on" src="slides/pan-concept.svg" alt="Concept sketch: property listings and news sources go through a filter that removes places with planned data centres, leaving candidate sites for a new substation on a map.">
+        <video class="slide on" src="slides/hackathon.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animation. The problem: a modular data centre asks the grid for power, the grid is full and it waits in the queue for years, while unused connections nearby go unseen. The solution: define the need, evaluate spare grid connections and connect in 1 to 5 months."></video>
       </div>
       <div class="sbar"><i class="on"></i><button class="spause" type="button">Pause</button></div>
     </div>
