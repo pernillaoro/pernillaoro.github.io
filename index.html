@@ -130,9 +130,11 @@ body.lock{overflow:hidden}
 .slide{position:absolute;inset:0;width:100%;height:100%;padding:2%;opacity:0;transition:opacity 1s ease}
 .slide.on{opacity:1}
 .sbar{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--mut)}
-.sbar i{width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--fg);transition:background .4s,border-color .4s}
-.sbar i.on{background:var(--pop);border-color:var(--pop)}
-.spause{font:inherit;color:var(--mut);background:none;border:0;padding:.3rem .2rem;margin-left:.5rem;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:.1em;text-underline-offset:.2em}
+.sdot{position:relative;width:1.6rem;height:1.6rem;padding:0;margin:0 -.35rem;border:0;background:none;cursor:pointer}
+.sdot::before{content:"";position:absolute;left:50%;top:50%;width:.6rem;height:.6rem;margin:-.3rem 0 0 -.3rem;border-radius:50%;border:1.5px solid var(--fg);box-sizing:border-box;transition:background .4s,border-color .4s}
+.sdot.on::before{background:var(--pop);border-color:var(--pop)}
+.sdot:hover::before{border-color:var(--pop)}
+.sdot:focus-visible{outline:2px solid var(--fg);outline-offset:-2px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
 @media (min-width:56rem){.visual.show{height:auto;align-self:end;padding-bottom:0}.sbar{bottom:auto;top:calc(100% + .6rem)}.case:has(.visual.show){height:auto;min-height:100vh;min-height:100svh}.case:has(.visual.show) .grid{grid-template-rows:auto auto;align-content:center}.case:has(.visual.show) .grid>div:last-child{align-self:end}}
 .case h2,.about h2,.panel h2{color:#204C65}
@@ -183,7 +185,7 @@ body.lock{overflow:hidden}
         <img class="slide on" src="slides/bo-highlights.svg" alt="Highlights from the start and grow phases of the business owner journey: the situation, when owners are open to talk, the opportunity, and a customer quote for each.">
         <img class="slide" src="slides/bo-open-moments.svg" alt="Seven phases of the business owner journey. Start, everyday running and grow are highlighted as moments when customers are open to more services, each leading to a package.">
       </div>
-      <div class="sbar"><i class="on"></i><i></i><button class="spause" type="button">Pause</button></div>
+      <div class="sbar"><button class="sdot on" type="button" aria-label="Show image 1 of 2" aria-current="true"></button><button class="sdot" type="button" aria-label="Show image 2 of 2"></button></div>
     </div>
     <div>
       <ol class="flow"><li>30 interviews</li><li>Customer journey</li><li>4 concepts</li><li>Business cases</li><li>Start-up offer chosen first</li></ol>
@@ -205,7 +207,7 @@ body.lock{overflow:hidden}
         <img class="slide on" src="slides/hb-journey.svg" alt="Hand-drawn journey map of seven home-buying phases across real estate, bank and insurance. Most customers pass through viewings and bidding, but hand-offs between business areas only happen later.">
         <img class="slide" src="slides/hb-storyboard.svg" alt="Seven-step storyboard: a couple buying a home calls about home insurance, gets an insurance review, and ends up taking their mortgage too.">
       </div>
-      <div class="sbar"><i class="on"></i><i></i><button class="spause" type="button">Pause</button></div>
+      <div class="sbar"><button class="sdot on" type="button" aria-label="Show image 1 of 2" aria-current="true"></button><button class="sdot" type="button" aria-label="Show image 2 of 2"></button></div>
     </div>
     <div>
       <ol class="flow"><li>Journey mapping</li><li>7 interviews</li><li>Pilot</li><li>Structured cross-selling</li></ol>
@@ -228,7 +230,7 @@ body.lock{overflow:hidden}
         <img class="slide" src="slides/mo-prototype.svg" alt="Sketch of a website start page with the member journey at the top and three callouts: starting work, stress at work, and skills development throughout working life.">
         <img class="slide" src="slides/mo-follow-case.svg" alt="Prototype case tracker for a laid-off member in four steps: laid off, contacting the union, case opened (you are here), and next step, a new job.">
       </div>
-      <div class="sbar"><i class="on"></i><i></i><i></i><button class="spause" type="button">Pause</button></div>
+      <div class="sbar"><button class="sdot on" type="button" aria-label="Show image 1 of 3" aria-current="true"></button><button class="sdot" type="button" aria-label="Show image 2 of 3"></button><button class="sdot" type="button" aria-label="Show image 3 of 3"></button></div>
     </div>
     <div>
       <ol class="flow"><li>25 interviews</li><li>Customer journey</li><li>5 workshops</li><li>4 prototypes</li><li>Adopted in top-level strategy</li></ol>
@@ -249,7 +251,7 @@ body.lock{overflow:hidden}
       <div class="slides">
         <video class="slide on" src="slides/hackathon.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animation. The problem: a modular data centre asks the grid for power, the grid is full and it waits in the queue for years, while unused connections nearby go unseen. The solution: define the need, evaluate spare grid connections and connect in 1 to 5 months."></video>
       </div>
-      <div class="sbar"><i class="on"></i><button class="spause" type="button">Pause</button></div>
+      <div class="sbar"><button class="sdot on" type="button" aria-label="Show image 1 of 1" aria-current="true"></button></div>
     </div>
     <div></div>
   </div>
@@ -367,14 +369,12 @@ body.lock{overflow:hidden}
 })();
 (function(){
   document.querySelectorAll('.visual.show').forEach(function(v){
-    var s=v.querySelectorAll('.slide'),d=v.querySelectorAll('.sbar i'),b=v.querySelector('.spause'),i=0,t=null;
-    var paused=false;try{paused=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-    function go(n){s[i].classList.remove('on');if(d[i])d[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');if(d[i])d[i].classList.add('on');}
-    function run(){clearInterval(t);if(!paused&&s.length>1)t=setInterval(function(){go(i+1);},4500);}
-    function label(){b.textContent=paused?'Play':'Pause';b.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
-    if(s.length<2){v.querySelector('.sbar').hidden=true;return;}
-    b.addEventListener('click',function(){paused=!paused;label();run();});
-    label();run();
+    var s=v.querySelectorAll('.slide'),d=v.querySelectorAll('.sdot'),i=0,t=null;
+    if(s.length<2){var bar=v.querySelector('.sbar');if(bar)bar.hidden=true;return;}
+    var auto=true;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)auto=false}catch(e){}
+    function go(n){s[i].classList.remove('on');d[i].classList.remove('on');d[i].removeAttribute('aria-current');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');d[i].setAttribute('aria-current','true');}
+    d.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(t);auto=false;go(k);});});
+    if(auto)t=setInterval(function(){go(i+1);},4500);
   });
 })();
 </script>
